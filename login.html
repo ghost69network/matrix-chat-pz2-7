@@ -1,0 +1,6 @@
+<div class="space-y-3">
+    <input x-model="username" class="border rounded p-3 w-full" placeholder="Username">
+    <input x-model="password" type="password" class="border rounded p-3 w-full" placeholder="Password">
+    <button @click="login()" class="bg-blue-500 text-white w-full p-3 rounded">Login</button>
+    <p class="text-red-500" x-text="error"></p>
+</div>

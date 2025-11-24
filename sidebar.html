@@ -1,0 +1,21 @@
+<div class="p-4 space-y-4 h-full flex flex-col">
+
+    <div class="font-bold text-lg">Rooms</div>
+
+    <div class="space-y-2 overflow-y-auto flex-1">
+        <template x-for="room in rooms" :key="room.roomId">
+            <div @click="switchRoom(room.roomId)"
+                 class="p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer"
+                 x-text="room.name">
+            </div>
+        </template>
+    </div>
+
+    <div class="space-y-2">
+        <input x-model="newRoomName" class="border rounded p-3 w-full" placeholder="New room name">
+        <button @click="createRoom()" class="bg-green-500 text-white w-full p-3 rounded">
+            Create Room
+        </button>
+    </div>
+
+</div>

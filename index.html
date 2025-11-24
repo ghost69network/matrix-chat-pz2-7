@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Matrix Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+    <script src="./login.js"></script>
+    <script src="./sidebar.js"></script>
+    <script src="./chat.js"></script>
+</head>
+
+<body class="bg-gray-100 h-screen p-5">
+
+<div x-data="chatApp()" class="w-full h-full bg-white rounded-xl shadow-lg flex overflow-hidden">
+
+    <div id="sidebar-container" class="w-[300px] border-r bg-gray-50"></div>
+
+    <div class="flex flex-col flex-1 h-full">
+        <div id="login-container" class="p-4 border-b bg-white"></div>
+        <div id="chat-container" class="flex-1 bg-white"></div>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        fetch("./login.html")
+            .then(r => r.text())
+            .then(h => document.getElementById("login-container").innerHTML = h);
+
+        fetch("./sidebar.html")
+            .then(r => r.text())
+            .then(h => document.getElementById("sidebar-container").innerHTML = h);
+
+        fetch("./chat.html")
+            .then(r => r.text())
+            .then(h => document.getElementById("chat-container").innerHTML = h);
+
+    });
+
+    function chatApp() {
+        return {
+            username: "",
+            password: "",
+            accessToken: "",
+            userId: "",
+            roomId: "",
+            joinRoomId: "",
+            newRoomName: "",
+            rooms: [],
+            messages: [],
+            newMessage: "",
+            inviteUser: "",
+            error: "",
+            lastSyncToken: "",
+            login,
+            createRoom,
+            fetchRoomsWithNames,
+            joinRoom,
+            inviteUserToRoom,
+            getRoomName,
+            switchRoom,
+            sendMessage,
+            fetchMessages
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<template x-if="accessToken">
+    <div class="flex flex-col h-full p-5 space-y-5">
+
+        <div class="flex justify-between bg-gray-100 p-3 rounded border text-sm">
+            <div>
+                <span class="font-semibold">Your Matrix ID:</span>
+                <span x-text="userId"></span>
+            </div>
+            <div>
+                <span class="font-semibold">Room ID:</span>
+                <span x-text="roomId || 'Not selected'" class="ml-1 px-2 py-1 bg-white rounded"></span>
+            </div>
+        </div>
+
+        <div id="messages" class="flex-1 bg-gray-50 border rounded p-4 overflow-y-auto">
+            <template x-if="messages.length === 0">
+                <p class="text-gray-500 text-center">No messages yet</p>
+            </template>
+
+            <template x-for="msg in messages" :key="msg.id">
+                <div class="mb-4">
+                    <div class="font-bold" x-text="msg.sender === userId ? 'You' : msg.sender.split(':')[0].substring(1)"></div>
+                    <div x-text="msg.body" class="ml-2"></div>
+                </div>
+            </template>
+        </div>
+
+        <textarea x-model="newMessage" class="border rounded p-4 w-full h-28 resize-none"
+                  placeholder="Type your message..."></textarea>
+
+        <button @click="sendMessage()" class="bg-green-600 text-white w-full p-3 rounded">
+            Send
+        </button>
+
+        <input x-model="inviteUser" class="border rounded p-3 w-full" placeholder="Invite user (@user:server)">
+        <button @click="inviteUserToRoom()" class="bg-purple-600 text-white w-full p-3 rounded">
+            Invite
+        </button>
+
+        <input x-model="joinRoomId" class="border rounded p-3 w-full" placeholder="Join room (!room:server)">
+        <button @click="joinRoom()" class="bg-yellow-500 text-white w-full p-3 rounded">
+            Join Room
+        </button>
+
+    </div>
+</template>
